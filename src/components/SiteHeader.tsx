@@ -2,6 +2,7 @@ import type { Theme } from "../hooks/useTheme";
 import ThemeToggle from "./ThemeToggle";
 
 const navigationLinks = [
+  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/work", label: "Work" },
   { href: "/notes", label: "Notes" },
