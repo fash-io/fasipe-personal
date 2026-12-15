@@ -7,7 +7,6 @@ import LinksPage from "./pages/LinksPage";
 import NotesPage from "./pages/NotesPage";
 import NotFoundPage from "./pages/NotFoundPage";
 import ProjectPage from "./pages/ProjectPage";
-import WorkPage from "./pages/WorkPage";
 import SiteFooter from "./components/SiteFooter";
 import SiteHeader from "./components/SiteHeader";
 
@@ -25,7 +24,6 @@ export default function App() {
     const pageTitle =
       path === "/" ? "Fasipe Akinola — Personal website" :
       path === "/about" ? "About — Fasipe Akinola" :
-      path === "/work" ? "Work — Fasipe Akinola" :
       path === "/notes" ? "Notes — Fasipe Akinola" :
       path === "/links" ? "Links — Fasipe Akinola" :
       projectTitle ? `${projectTitle} — Fasipe Akinola` :
@@ -36,7 +34,6 @@ export default function App() {
   const page =
     path === "/" ? <HomePage /> :
     path === "/about" ? <AboutPage /> :
-    path === "/work" ? <WorkPage /> :
     path === "/notes" ? <NotesPage /> :
     path === "/links" ? <LinksPage /> :
     projectSlug ? <ProjectPage slug={projectSlug} /> :
@@ -44,13 +41,13 @@ export default function App() {
 
   return (
     <div
-      className="mx-auto flex min-h-screen w-[calc(100%-4rem)] max-w-220 flex-col max-[600px]:w-[calc(100%-2.5rem)]"
+      className="mx-auto flex min-h-screen w-full max-w-site flex-col px-shell"
       id="top"
     >
       <SiteHeader onToggle={toggleTheme} path={path} theme={theme} />
       <main
-        className={`flex-1 py-19.5 pb-24 max-[600px]:py-14.5 max-[600px]:pb-17.5 ${
-          path.startsWith("/work/") ? "mx-auto w-full max-w-180" : ""
+        className={`flex-1 py-page max-mobile:py-page-mobile ${
+          path.startsWith("/work/") ? "mx-auto w-full max-w-project" : ""
         }`}
       >
         {page}

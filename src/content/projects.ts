@@ -12,7 +12,7 @@ export const projects: Project[] = [
   {
     slug: "graphic",
     name: "GRAPHIC#",
-    description: "An independent graphic tee project built around community-submitted artwork.",
+    description: "Community-submitted artwork on independent graphic tees.",
     kind: "Personal project",
     role: "Project and product direction",
     detail:
@@ -31,7 +31,7 @@ export const projects: Project[] = [
   {
     slug: "offscript",
     name: "OFFSCRIPT",
-    description: "A social platform for entertainment, opinions, and discovery.",
+    description: "A place to talk about the movies and shows on your mind.",
     kind: "Personal project",
     role: "Product and engineering",
     detail:
@@ -50,7 +50,7 @@ export const projects: Project[] = [
   {
     slug: "desk",
     name: "Desk",
-    description: "A workspace for organising work and ideas.",
+    description: "A workspace for thoughts, tasks, and projects.",
     kind: "Personal project",
     role: "Product and engineering",
     detail:
@@ -69,7 +69,7 @@ export const projects: Project[] = [
   {
     slug: "atelier",
     name: "Atelier",
-    description: "Contributions to the design and engineering of a creative platform.",
+    description: "Helping build a platform for people who make things.",
     kind: "Contribution",
     role: "Design and engineering contribution",
     detail:
@@ -88,7 +88,7 @@ export const projects: Project[] = [
   {
     slug: "elitesglobe",
     name: "ElitesGlobe",
-    description: "Backend engineering for a learning and mentorship platform.",
+    description: "A learning and mentorship platform connecting learners and experts.",
     kind: "Contribution",
     role: "Backend engineering",
     detail:

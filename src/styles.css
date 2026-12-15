@@ -1,25 +1,59 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;450;500;550;600;650&family=Instrument+Serif:ital@0;1&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap");
 @import "tailwindcss";
 
 @theme inline {
   --color-page: var(--background);
-  --color-surface: var(--surface);
   --color-copy: var(--text);
   --color-muted: var(--muted);
   --color-border: var(--border);
   --color-hover: var(--hover);
-  --font-sans: "DM Sans", "General Sans", Arial, sans-serif;
-  --font-mono: "DM Mono", monospace;
-  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "DM Sans", Arial, sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+
+  --container-site: 64rem;
+  --container-reading: 42rem;
+  --container-project: 46rem;
+  --breakpoint-mobile: 600px;
+
+  --spacing-shell: clamp(1.25rem, 5vw, 3rem);
+  --spacing-page: clamp(4.5rem, 7vw, 6rem);
+  --spacing-page-mobile: 4rem;
+  --spacing-section: clamp(4.5rem, 7vw, 6rem);
+  --spacing-section-mobile: 3.5rem;
+  --spacing-header: 6rem;
+  --spacing-header-mobile: 4.75rem;
+  --spacing-row: 1.4rem;
+  --spacing-copy: 1.25rem;
+  --spacing-eyebrow: 0.75rem;
+  --spacing-footer: 1.5rem;
+
+  --text-display: clamp(3.25rem, 6vw, 4.5rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.035em;
+  --text-page-title: clamp(2.4rem, 4.5vw, 3.4rem);
+  --text-page-title--line-height: 1.08;
+  --text-page-title--letter-spacing: -0.025em;
+  --text-section: clamp(1.6rem, 2.4vw, 1.8rem);
+  --text-section--line-height: 1.15;
+  --text-project: 1.5rem;
+  --text-project--line-height: 1.2;
+  --text-lead: clamp(1.125rem, 1.8vw, 1.35rem);
+  --text-lead--line-height: 1.7;
+  --text-body: 1rem;
+  --text-body--line-height: 1.85;
+  --text-support: 0.9rem;
+  --text-support--line-height: 1.65;
+  --text-meta: 0.7rem;
+  --text-nav: 0.825rem;
+  --tracking-meta: 0.12em;
 }
 
 :root {
-  --background: #080808;
-  --surface: #0e0e0e;
-  --text: #f2f0eb;
-  --muted: #888782;
-  --border: #292927;
-  --hover: #c9c7c0;
+  --background: #0d0d0c;
+  --text: #f1eee8;
+  --muted: #9b9891;
+  --border: #33322f;
+  --hover: #c5b99f;
   color: var(--text);
   background: var(--background);
   font-family: "DM Sans", "General Sans", Arial, sans-serif;
@@ -30,12 +64,11 @@
 }
 
 :root[data-theme="light"] {
-  --background: #f2f0eb;
-  --surface: #eae8e2;
-  --text: #171715;
-  --muted: #73716a;
-  --border: #d7d4cb;
-  --hover: #55534d;
+  --background: #f4f2ed;
+  --text: #181817;
+  --muted: #77736d;
+  --border: #d8d5cc;
+  --hover: #6b6254;
 }
 
 html {

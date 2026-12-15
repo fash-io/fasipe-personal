@@ -13,7 +13,7 @@ export default function useTheme(): [Theme, () => void] {
     document.documentElement.dataset.theme = theme;
     document.querySelector('meta[name="theme-color"]')?.setAttribute(
       "content",
-      theme === "dark" ? "#080808" : "#f2f0eb",
+      theme === "dark" ? "#0d0d0c" : "#f4f2ed",
     );
     window.localStorage.setItem("fasipe-theme", theme);
   }, [theme]);

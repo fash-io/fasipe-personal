@@ -56,23 +56,24 @@ These are influences, not strict templates.
 
 Dark theme:
 
-- Background: `#080808`
-- Primary text: `#F2F0EB`
-- Secondary text: `#888888`
+- Background: `#0D0D0C`
+- Primary text: `#F1EEE8`
+- Secondary text: `#9B9891`
+- Borders: `#33322F`
 
 Light theme:
 
-- Background: `#F2F0EB`
-- Primary text: `#080808`
-- Secondary text: muted grey.
-- Borders: subtle warm grey.
+- Background: `#F4F2ED`
+- Primary text: `#181817`
+- Secondary text: `#77736D`
+- Borders: `#D8D5CC`
 
 Dark mode is the visual default, but first visits should respect the operating system preference. Manual theme selection should persist across visits.
 
 **Typography**
 
-- General Sans: primary typeface.
-- Instrument Serif: occasional emphasis and personal details.
+- DM Sans: body and interface typeface.
+- Instrument Serif: display headings and project names.
 
 Keep serif usage restrained.
 
@@ -94,18 +95,18 @@ Keep serif usage restrained.
 
 Main navigation:
 
+- Home
 - About
-- Work
 - Notes
 - Links
 
-No explicit Home navigation item.
+The homepage is the work index. Keep project details at `/work/:slug`; do not add a separate Work index route.
 
 The navigation should be in normal document flow, not sticky. It should scroll away naturally.
 
 A small sun/moon theme toggle should be included.
 
-On mobile, use a simple accessible navigation menu.
+On mobile, keep the navigation links and theme toggle visible and accessible.
 
 ### 5. Homepage `/`
 
@@ -205,21 +206,16 @@ Use visual interruptions only where they add something meaningful. A genuine per
 
 The page should preserve the feeling of someone still exploring and figuring things out.
 
-### 7. Work `/work`
+### 7. Homepage projects and individual pages
 
-An expanded index of projects.
+The homepage is the selected-work index. Each project opens its own detail page at `/work/:slug`.
 
-Each entry should include:
+Each homepage entry should include:
 
-- Name and description.
-- Status: Live, In progress or Contributed.
-- Fasipe's role.
-- Relevant visual or screenshot where useful.
-- Link to the individual project page.
+- Project name and concise description.
+- A subtle indication that the entire entry is clickable.
 
-Organise by relevance or chronology, not by frontend/backend/design categories.
-
-Avoid giant cards and technology badge collections.
+Do not show numbered labels or an All work link on the homepage. Preserve project data and individual detail pages.
 
 ### 8. Individual project pages
 
@@ -343,7 +339,7 @@ The implementation should be easy to maintain without requiring complex code cha
 
 1. Build the homepage.
 2. Establish the visual system and responsive behaviour.
-3. Build About, Work, Notes and Links.
+3. Build About, Notes and Links; keep project discovery on the homepage.
 4. Build individual project page layouts.
 5. Add real project information and available screenshots.
 6. Test mobile, accessibility, theme persistence and performance.

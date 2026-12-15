@@ -26,24 +26,24 @@ It should also serve a practical purpose: make it easy for potential clients, co
 
 Dark theme:
 
-- Background: `#080808`
-- Primary text: `#F2F0EB`
-- Secondary text: `#888888`
-- Subtle borders: dark grey, used sparingly.
+- Background: `#0D0D0C`
+- Primary text: `#F1EEE8`
+- Secondary text: `#9B9891`
+- Subtle borders: `#33322F`, used sparingly.
 
 Light theme:
 
-- Background: warm off-white, approximately `#F2F0EB`.
-- Primary text: near-black.
-- Secondary text: muted grey.
-- Borders: subtle warm grey.
+- Background: warm off-white, `#F4F2ED`.
+- Primary text: `#181817`.
+- Secondary text: `#77736D`.
+- Borders: subtle warm grey, `#D8D5CC`.
 
-No gradients, unnecessary accent colours, or decorative colour blocks.
+Use warm taupe only for restrained hover states. No gradients or decorative colour blocks.
 
 ### Typography
 
-- Primary: General Sans.
-- Secondary: Instrument Serif, used sparingly for occasional emphasis, quotes, or personal details.
+- Body and interface: DM Sans.
+- Headings and project names: Instrument Serif.
 - Strong but controlled typographic hierarchy.
 - Body text should be comfortable to read.
 - Avoid oversized typography everywhere.
@@ -60,14 +60,14 @@ The website should rely on typography, layout, and content for its identity. The
 
 Use simple text links:
 
+- Home
 - About
-- Work
 - Notes
 - Links
 
 Include a small sun/moon theme toggle.
 
-No logo and no unnecessary Home navigation item. Visitors can return home through the site's footer or an appropriate back link.
+No logo or permanent brand mark. Home is a normal navigation link; project pages return to Home.
 
 ### Navigation behaviour
 
@@ -75,7 +75,7 @@ No logo and no unnecessary Home navigation item. Visitors can return home throug
 - It is not sticky or fixed.
 - It scrolls away naturally as visitors move down the page.
 - Keep it understated and visually secondary to the page content.
-- On mobile, use a simple, accessible menu that opens and closes without elaborate animation.
+- On mobile, keep the text links and theme toggle visible and comfortably tappable.
 
 ### Dark and light themes
 
@@ -92,9 +92,9 @@ Main routes:
 
 - Home `/`
 - About `/about`
-- Work `/work`
 - Notes `/notes`
 - Links `/links`
+- Individual project pages `/work/:slug`
 
 ### Home — `/`
 
@@ -126,7 +126,7 @@ Initial projects:
 - **Atelier** — Contributions to the design and engineering of a creative platform.
 - **ElitesGlobe** — Backend engineering for a learning and mentorship platform.
 
-Each project should open its own page under `/work`.
+Each project should open its own page at `/work/:slug`.
 
 Make the work accessible within seconds of arriving on the homepage. Do not bury it beneath a long introduction.
 
@@ -177,13 +177,9 @@ Interests that may appear naturally:
 
 A photograph would be welcome eventually, but don't make one a requirement for launch. Do not use stock portraits or invent a substitute. The page should look complete without a photo.
 
-### Work — `/work`
+### Selected work and project pages
 
-A dedicated index of selected projects.
-
-Use the same compact visual language as the homepage, with slightly more room for descriptions.
-
-Each project should have an individual page.
+The homepage is the work index. Its compact project entries link directly to individual pages; there is no separate `/work` index route.
 
 #### Individual project pages
 
@@ -212,7 +208,7 @@ Be technically honest. Mention AI assistance where it is genuinely relevant to e
 
 - No sticky navigation.
 - No persistent header competing with the project content.
-- A subtle `← All work` link near the beginning or end of the page.
+- A subtle `← Home` link near the beginning or end of the page.
 - A quiet footer that gives visitors a way to continue exploring.
 - Optional previous/next project links where they genuinely help.
 
@@ -382,7 +378,7 @@ Build in this order:
 2. Design and implement the homepage.
 3. Implement the normal-flow navigation and footer.
 4. Build the About page.
-5. Build the Work index and individual project page structure.
+5. Build individual project pages linked from the homepage.
 6. Add the Notes system using Markdown.
 7. Add the Links page.
 8. Test responsive layouts, accessibility, theme persistence, metadata, and deployment.

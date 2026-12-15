@@ -9,7 +9,7 @@ export default function LinksPage() {
     { label: "Spotify", href: links.spotify },
     ...(links.email ? [{ label: "Email", href: `mailto:${links.email}` }] : []),
     { label: "Atelier", href: links.atelier },
-    { label: "Work", href: "/work" },
+    { label: "Projects", href: "/" },
   ].filter((link) => link.href);
 
   return (
@@ -19,7 +19,7 @@ export default function LinksPage() {
         <div className="border-t border-border">
           {linkEntries.map(({ label, href }) => (
             <a
-              className="group flex min-h-[66px] items-center justify-between border-b border-border text-[15px] transition-colors hover:text-hover"
+              className="group flex min-h-16 items-center justify-between border-b border-border py-5 text-base transition-colors hover:text-hover"
               href={href}
               key={label}
               rel={href.startsWith("http") ? "noreferrer" : undefined}
@@ -31,7 +31,7 @@ export default function LinksPage() {
           ))}
         </div>
       ) : (
-        <p className="text-sm leading-[1.7] text-muted">More links will find their way here.</p>
+        <p className="text-support text-muted">More links will find their way here.</p>
       )}
     </>
   );
