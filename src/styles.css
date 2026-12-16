@@ -3,6 +3,7 @@
 
 @theme inline {
   --color-page: var(--background);
+  --color-surface: var(--surface);
   --color-copy: var(--text);
   --color-muted: var(--muted);
   --color-border: var(--border);
@@ -50,6 +51,7 @@
 
 :root {
   --background: #0d0d0c;
+  --surface: #181816;
   --text: #f1eee8;
   --muted: #9b9891;
   --border: #33322f;
@@ -65,6 +67,7 @@
 
 :root[data-theme="light"] {
   --background: #f4f2ed;
+  --surface: #eae7e0;
   --text: #181817;
   --muted: #77736d;
   --border: #d8d5cc;

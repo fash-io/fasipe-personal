@@ -1,17 +1,48 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0d0d0c" />
-    <meta
-      name="description"
-      content="Fasipe Akinola makes things for the internet and stays curious about a lot beyond it."
-    />
-    <title>Fasipe Akinola — Personal website</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0d0d0c" />
+  <meta name="description" content="Fasipe Akinola makes things for the internet and curious about a lot beyond it." />
+  <script>
+    (function () {
+      var savedTheme;
+      try {
+        savedTheme = window.localStorage.getItem("fasipe-theme");
+      } catch { }
+
+      var theme =
+        savedTheme === "light" || savedTheme === "dark"
+          ? savedTheme
+          : window.matchMedia("(prefers-color-scheme: light)").matches
+            ? "light"
+            : "dark";
+
+      document.documentElement.dataset.theme = theme;
+      document
+        .querySelector('meta[name="theme-color"]')
+        .setAttribute("content", theme === "light" ? "#f4f2ed" : "#0d0d0c");
+    })();
+  </script>
+  <style>
+    html {
+      background-color: #0d0d0c;
+      color-scheme: dark;
+    }
+
+    html[data-theme="light"] {
+      background-color: #f4f2ed;
+      color-scheme: light;
+    }
+  </style>
+  <title>Fasipe Akinola — Personal website</title>
+</head>
+
+<body>
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>

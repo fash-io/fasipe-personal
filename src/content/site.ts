@@ -1,9 +1,13 @@
 export const site = {
   name: "Fasipe Akinola",
+  availability: {
+    status: "Available",
+    message: "Available for freelance projects and collaborations.",
+  },
 };
 
 export const lately = [
-  { label: "Building", value: "Things for the internet, one idea at a time." },
-  { label: "Listening", value: "Asake and J. Cole." },
-  { label: "Reading", value: "To Kill a Mockingbird, Everything Is F*cked, and Agatha Christie novels." },
+  { label: "Building", value: "Offscript." },
+  { label: "Listening", value: "M$NEY by Asake" },
+  { label: "Reading", value: "The subtle art of not giving a f*ck." },
 ];

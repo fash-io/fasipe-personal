@@ -14,13 +14,16 @@ export default function NotesPage() {
       {notes.length ? (
         <div className="max-w-reading border-t border-border">
           {notes.map((note) => (
-            <article className="border-b border-border py-row" key={`${note.date}-${note.title}`}>
-              <div className="mb-copy flex gap-4 text-meta text-muted">
-                {note.date && <time dateTime={note.date}>{note.date}</time>}
-                {note.category && <span>{note.category}</span>}
-              </div>
-              <h2 className="mb-3 font-display text-project font-normal text-copy">{note.title}</h2>
-              <p className="mb-0 whitespace-pre-wrap text-support text-muted">{note.body}</p>
+            <article
+              className="grid gap-3 border-b border-border py-row md:grid-cols-[8rem_1fr]"
+              key={`${note.date}-${note.body}`}
+            >
+              <time className="text-meta text-muted" dateTime={note.date}>
+                {note.date}
+              </time>
+              <p className="mb-0 whitespace-pre-wrap text-support text-muted">
+                {note.body}
+              </p>
             </article>
           ))}
         </div>

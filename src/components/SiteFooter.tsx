@@ -24,7 +24,6 @@ export default function SiteFooter() {
           <a className={footerLinkClass} href="#top">Back to top ↑</a>
         </div>
       </div>
-      <p className="mt-6 font-display text-base italic text-muted">Made with curiosity.</p>
     </footer>
   );
 }

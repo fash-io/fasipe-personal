@@ -1,25 +1,52 @@
-import { lately } from "../content/site";
+import { lately, site } from "../content/site";
+import { links } from "../content/links";
+import { projects } from "../content/projects";
+import Arrow from "../components/Arrow";
 import Contact from "../components/Contact";
 import ProjectList from "../components/ProjectList";
 
 export default function HomePage() {
+  const featuredProjects = projects.filter((project) => project.featured);
+  const otherProjects = projects.filter((project) => !project.featured);
+
   return (
     <>
       <section className="mb-section max-w-reading max-mobile:mb-section-mobile">
-        <h1 className="mb-copy font-display text-display text-copy">
-          Hi, I’m Fasipe.
-        </h1>
-        <p className="mb-0 max-w-reading text-lead text-muted">
-          I make things for the internet, and I’m curious about a lot of things beyond it.
+        <h1 className="mb-4 font-display text-display text-copy">Fasipe Akinola</h1>
+        <p className="mb-6 max-w-reading text-lead text-muted max-md:text-sm">
+          I build digital products, working across software engineering and product development.
         </p>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <span className="hidden items-center gap-2 text-meta font-medium tracking-meta text-muted uppercase">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-hover" />
+            {site.availability.status}
+          </span>
+          {links.email && (
+            <a
+              className="group inline-flex items-center gap-2 border-b border-border pb-1 text-support text-copy transition-colors hover:text-hover"
+              href={`mailto:${links.email}`}
+            >
+              Get in touch <Arrow />
+            </a>
+          )}
+        </div>
       </section>
 
       <section className="mb-section max-mobile:mb-section-mobile">
         <div className="mb-copy">
-          <h2 className="m-0 font-display text-section font-normal text-copy">Things I’ve made</h2>
+          <h2 className="m-0 font-display text-section font-normal text-copy">What i've worked on</h2>
         </div>
-        <ProjectList />
+        <ProjectList items={featuredProjects} />
       </section>
+
+      {otherProjects.length > 0 && (
+        <section className="mb-section max-mobile:mb-section-mobile">
+          <div className="mb-copy">
+            <h2 className="m-0 font-display text-section font-normal text-copy">Collaborations</h2>
+          </div>
+          <ProjectList items={otherProjects} showMeta />
+        </section>
+      )}
 
       <section className="mb-section max-mobile:mb-section-mobile">
         <div className="mb-copy">

@@ -1,7 +1,6 @@
+
 export type Note = {
-  title: string;
   date: string;
-  category?: string;
   body: string;
 };
 
@@ -12,21 +11,25 @@ const noteFiles = import.meta.glob("./notes/*.md", {
 }) as Record<string, string>;
 
 export function getNotes(): Note[] {
-  return Object.entries(noteFiles)
-    .map(([path, raw]) => {
-      const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
-      const metadata = match?.[1] ?? "";
-      const body = match?.[2] ?? raw;
-      const field = (name: string) =>
-        metadata.match(new RegExp(`^${name}:\\s*["']?(.+?)["']?\\s*$`, "m"))?.[1] ?? "";
-      const heading = body.match(/^#\s+(.+)$/m)?.[1];
+  const raw = noteFiles["./notes/all-notes.md"];
+
+  if (!raw) return [];
+
+  return raw
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean)
+    .map((line) => {
+      const separator = line.lastIndexOf(" // ");
+
+      if (separator === -1) return null;
 
       return {
-        title: field("title") || heading || path.split("/").pop()?.replace(/\.md$/, "") || "Untitled",
-        date: field("date"),
-        category: field("category") || undefined,
-        body: body.replace(/^#\s+.+\r?\n/, "").trim(),
+        body: line.slice(0, separator).trim(),
+        date: line.slice(separator + 4).trim(),
       };
     })
-    .sort((a, b) => b.date.localeCompare(a.date));
+    .filter((note): note is Note => note !== null)
+    .filter((note) => note.body && note.date)
+    .reverse()
 }
